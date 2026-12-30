@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Ditushu data publishing",
+    "description": "Publish Excel, Word, JSON, GeoJSON, Shapefile, SQLite, Di Map Editor .ageeye projects, and ZIP archives of SQLite or Shapefiles as Ditushu knowledge bases from the conversation. The plugin analyzes schemas, removes duplicate rows, creates tables and fields, uploads records, and configures maptalks map styles. It gives common English tables and fields recognizable Chinese titles and short descriptions, and large relational databases such as CBDB can be analyzed without publishing. Users can select tables, fields, and row limits, publish to one or several knowledge bases, and configure cross-book relations explicitly. Mixed GeoJSON is split into polygon, line, and label layers, with province, city, and county administrative layers styled and labeled. Modern administrative maps use a bright palette distinct from the CHGIS theme. New tables can also be appended to an existing knowledge base while merging the map.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}
