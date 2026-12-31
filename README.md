@@ -12,13 +12,41 @@
 
 ## 安装
 
-在 DeepSeek Harness 中安装这个本地插件目录：
+### 从 npm 安装（推荐）
+
+在 DeepSeek Harness 的 **Plugins > Add plugin > Install a third-party plugin** 中填写：
 
 ```text
-Plugins > Add plugin > D:/ditushu-code/plugins/ditushu-publish
+ditushu-publish
 ```
 
-也可以由 DSH 的 `plugin_manager` 以 `install_bundle` 安装同一目录。插件只依赖 Node 运行时，不需要额外的 Python 或数据库客户端。
+插件安装并启用后即可在对话中使用。也可以由 DSH 的 `plugin_manager` 以 `install_bundle` 安装包名 `ditushu-publish`。
+
+当前发布信息与版本历史见 [npm: ditushu-publish](https://www.npmjs.com/package/ditushu-publish)。
+
+### 从 GitHub 安装
+
+DSH 的插件管理器支持 Git 地址。在 **Add plugin** 中填写固定版本：
+
+```text
+github:ditushu/ditushu-publish#v0.9.4
+```
+
+或使用 HTTPS Git 地址：
+
+```text
+https://github.com/ditushu/ditushu-publish.git
+```
+
+GitHub 网络不可用或 DSH 版本不支持 Git 地址时，可下载源码后安装本地目录：
+
+```text
+git clone --branch v0.9.4 https://github.com/ditushu/ditushu-publish.git
+cd ditushu-publish
+pnpm install
+```
+
+然后在 **Plugins > Add plugin** 中填写解压后插件目录的绝对路径。插件只依赖 Node 运行时，不需要额外的 Python 或数据库客户端。
 
 ## 登录
 

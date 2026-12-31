@@ -1,6 +1,6 @@
 - insert:
     - id: ditushu-publish
-      name: '@local/ditushu-publish'
+      name: 'ditushu-publish'
       config:
         baseUrl: https://www.ditushu.com
         siteUrl: https://www.ditushu.com
