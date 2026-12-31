@@ -96,6 +96,69 @@ test('mixed GeoJSON splits into polygon and line layers and keeps describable so
   }
 });
 
+function pointInRing(point, ring) {
+  const [x, y] = point;
+  let inside = false;
+  for (let index = 0, previous = ring.length - 1; index < ring.length; previous = index, index += 1) {
+    const [xi, yi] = ring[index];
+    const [xj, yj] = ring[previous];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function pointInPolygon(point, polygon) {
+  return pointInRing(point, polygon[0]) && !polygon.slice(1).some((hole) => pointInRing(point, hole));
+}
+
+function pointInGeometry(point, geometry) {
+  if (geometry.type === 'Polygon') return pointInPolygon(point, geometry.coordinates);
+  if (geometry.type === 'MultiPolygon') {
+    return geometry.coordinates.some((polygon) => pointInPolygon(point, polygon));
+  }
+  return false;
+}
+
+test('label points stay inside concave polygons, avoid holes, and use the largest multipolygon part', async () => {
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ditushu-label-points-'));
+  const file = path.join(tempDir, '中国_省 (3).geojson');
+  const concave = [[[0, 0], [4, 0], [4, 4], [3, 4], [3, 1], [1, 1], [1, 4], [0, 4], [0, 0]]];
+  const holed = [
+    [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]],
+    [[4, 4], [6, 4], [6, 6], [4, 6], [4, 4]],
+  ];
+  try {
+    await fs.writeFile(file, JSON.stringify({
+      type: 'FeatureCollection',
+      features: [
+        { type: 'Feature', properties: { name: '凹形省', gb: '1' }, geometry: { type: 'Polygon', coordinates: concave } },
+        { type: 'Feature', properties: { name: '带洞省', gb: '2' }, geometry: { type: 'Polygon', coordinates: holed } },
+        {
+          type: 'Feature',
+          properties: { name: '多部件省', gb: '3' },
+          geometry: { type: 'MultiPolygon', coordinates: [concave, [[[20, 0], [21, 0], [21, 1], [20, 1], [20, 0]]]] },
+        },
+      ],
+    }), 'utf8');
+    const datasets = await loadDataFile(file);
+    const polygons = datasets.find((dataset) => dataset.geometryType === 'polygon');
+    const labels = datasets.find((dataset) => dataset.displayTitle === '中国省级行政区标注');
+    assert.equal(polygons.geometry.length, 3);
+    assert.equal(labels.geometry.length, 3);
+    assert.equal(pointInPolygon([2, 5 / 3], concave), false, 'fixture centroid should fall outside the concave polygon');
+    assert.equal(pointInPolygon([5, 5], holed), false, 'fixture centroid should fall in the hole');
+    for (let index = 0; index < polygons.geometry.length; index += 1) {
+      const point = labels.geometry[index].coordinates;
+      assert.equal(pointInGeometry(point, polygons.geometry[index]), true, `${labels.rows[index][0]} label must be inside its own polygon`);
+    }
+    const multipartPoint = labels.geometry[2].coordinates;
+    assert.equal(pointInPolygon(multipartPoint, concave), true, 'multipart label should use the largest component');
+    assert.equal(pointInPolygon(multipartPoint, [[[20, 0], [21, 0], [21, 1], [20, 1], [20, 0]]]), false);
+  } finally {
+    await fs.rm(tempDir, { recursive: true, force: true });
+  }
+});
+
 function makeDataset(title, displayTitle, geometryType, geometry) {
   const rows = geometry.map((_, index) => [`${displayTitle}${index + 1}`]);
   return {

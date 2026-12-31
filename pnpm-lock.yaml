@@ -20,6 +20,9 @@ importers:
       pinyin-pro:
         specifier: 3.29.5
         version: 3.29.5
+      polylabel:
+        specifier: 2.1.0
+        version: 2.1.0
       proj4:
         specifier: 2.19.10
         version: 2.19.10
@@ -138,6 +141,9 @@ packages:
   pinyin-pro@3.29.5:
     resolution: {integrity: sha512-Fk5YoRmtdHqJWqAuzYVG/NzvzeCbaG+ZEwbY6Nbps3QAIrvQQEtcm49frcyCM8i2b5najnzPDtYqrHRYTTiuwQ==}
 
+  polylabel@2.1.0:
+    resolution: {integrity: sha512-ZCL9pc/BpnyBB1Es5Eh6baziBhZFS0fTlEXGarLMqbMYbAyawqGAjyo2+MfignMggSubmllMgRGcR0L0liOugg==}
+
   process-nextick-args@2.0.1:
     resolution: {integrity: sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==}
 
@@ -179,6 +185,9 @@ packages:
   text-encoding@0.6.4:
     resolution: {integrity: sha512-hJnc6Qg3dWoOMkqP53F0dzRIgtmsAge09kxUIqGrEUS4qr5rWLckGYaQAVr+opBrIMRErGgy6f5aPnyPpyGRfg==}
     deprecated: no longer maintained
+
+  tinyqueue@3.0.0:
+    resolution: {integrity: sha512-gRa9gwYU3ECmQYv3lslts5hxuIa90veaEcxDYuu3QGOIAEM2mOZkVHp48ANJuu1CURtRdHKUBY5Lm1tHV+sD4g==}
 
   underscore@1.13.9:
     resolution: {integrity: sha512-y2RkMDBH2wfhXRMqposfjiR3ne+4MgNPEjyDYMjIdKwUv3WAjC9GrX+XMcKdZyI/GIGeXxHs530FHjERpQfuRA==}
@@ -304,6 +313,10 @@ snapshots:
 
   pinyin-pro@3.29.5: {}
 
+  polylabel@2.1.0:
+    dependencies:
+      tinyqueue: 3.0.0
+
   process-nextick-args@2.0.1: {}
 
   proj4@2.19.10:
@@ -351,6 +364,8 @@ snapshots:
       safe-buffer: 5.1.2
 
   text-encoding@0.6.4: {}
+
+  tinyqueue@3.0.0: {}
 
   underscore@1.13.9: {}
 

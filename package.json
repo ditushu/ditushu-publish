@@ -1,6 +1,6 @@
 {
   "name": "@local/ditushu-publish",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "private": true,
   "license": "MIT",
   "description": "Auto-create Ditushu knowledge bases from humanistic datasets, including large SQLite databases and ZIP archives, with data analysis, relationship graphs, automatic map styling, and progress reporting",
@@ -27,6 +27,7 @@
     "iconv-lite": "0.7.3",
     "mammoth": "1.13.1",
     "pinyin-pro": "3.29.5",
+    "polylabel": "2.1.0",
     "proj4": "2.19.10",
     "shapefile": "0.6.6",
     "sql.js": "1.17.0",
